@@ -1,0 +1,132 @@
+{
+  "nav": {
+    "title": "Banco del Bajío — Operazioni di Credito",
+    "operator": "Maria L."
+  },
+  "dashboard": {
+    "title": "Pratiche di Credito",
+    "columns": {
+      "caseId": "ID Pratica",
+      "client": "Cliente",
+      "sector": "Settore",
+      "amount": "Importo Richiesto",
+      "stage": "Fase",
+      "agent": "Agente Attivo",
+      "updated": "Ultimo Aggiornamento",
+      "status": "Stato"
+    },
+    "openCase": "Apri pratica"
+  },
+  "stages": {
+    "document": "Validazione documenti",
+    "analysis": "Analisi finanziaria",
+    "proposal": "Proposta",
+    "communication": "Comunicazione",
+    "legal": "Revisione legale",
+    "completed": "Pronto per firma",
+    "blocked": "Bloccato"
+  },
+  "status": {
+    "in_progress": "In corso",
+    "pending_review": "In revisione",
+    "blocked": "Bloccato",
+    "completed": "Completato"
+  },
+  "agents": {
+    "document": "Agente Documenti",
+    "analysis": "Agente Analisi",
+    "proposal": "Agente Proposta",
+    "communication": "Agente Comunicazione",
+    "legal": "Agente Legale"
+  },
+  "proposal": {
+    "title": "Agente Proposta",
+    "subtitle": "Pronto a generare la proposta di credito basata sull'analisi finanziaria.",
+    "generate": "Genera proposta",
+    "ready": "Proposta pronta per revisione",
+    "amount": "Importo",
+    "tenor": "Durata",
+    "rate": "Tasso",
+    "monthlyPayment": "Rata mensile",
+    "months": "mesi",
+    "amortization": "Piano di ammortamento",
+    "showAll": "Mostra tutti i {{n}} periodi",
+    "reasoning": "Ragionamento dell'agente",
+    "sendReview": "Invia a revisione umana",
+    "editParams": "Modifica parametri",
+    "regenerate": "Rigenera",
+    "period": "Periodo",
+    "date": "Data",
+    "principal": "Capitale",
+    "interest": "Interessi",
+    "balance": "Saldo"
+  },
+  "gate1": {
+    "title": "Approva proposta di credito",
+    "approve": "Approva",
+    "edit": "Modifica",
+    "reject": "Rifiuta",
+    "rejectReason": "Motivo del rifiuto",
+    "rejectPlaceholder": "Indica il motivo..."
+  },
+  "communication": {
+    "title": "Agente Comunicazione",
+    "drafting": "Redazione comunicazione cliente...",
+    "sent": "Email inviata al cliente",
+    "clientView": "Vista cliente (simulata)",
+    "demoLabel": "Simulazione demo — rappresenta l'esperienza del cliente",
+    "accept": "Accetta proposta",
+    "reject": "Rifiuta proposta",
+    "accepted": "Il cliente ha accettato la proposta",
+    "rejected": "Il cliente ha rifiutato la proposta",
+    "returnProposal": "Torna all'Agente Proposta per termini rivisti",
+    "rejectReason": "Motivo",
+    "emailLanguage": "Lingua email"
+  },
+  "legal": {
+    "title": "Agente Legale",
+    "working": "Elaborazione contratto...",
+    "contractTab": "Bozza contratto",
+    "dictamenTab": "Parere legale",
+    "risksTab": "Rischi e segnalazioni",
+    "sendReview": "Invia a revisione legale",
+    "regenerate": "Rigenera"
+  },
+  "gate2": {
+    "title": "Revisione ufficiale legale",
+    "approve": "Approva",
+    "requestRevision": "Richiedi revisione",
+    "escalate": "Escalation legale senior"
+  },
+  "final": {
+    "title": "Contratto pronto per la firma",
+    "download": "Scarica contratto",
+    "downloadDictamen": "Scarica parere legale",
+    "sendSignature": "Invia a piattaforma di firma"
+  },
+  "audit": {
+    "title": "Registro attività",
+    "noEvents": "Nessun evento registrato"
+  },
+  "client": {
+    "title": "Scheda cliente",
+    "taxId": "RFC",
+    "sector": "Settore",
+    "requested": "Importo richiesto",
+    "riskRating": "Rating rischio",
+    "dscr": "DSCR",
+    "exposure": "Esposizione raccomandata",
+    "policy": "Policy"
+  },
+  "common": {
+    "replay": "Ripristina demo",
+    "cases": "Pratiche",
+    "loading": "Caricamento...",
+    "close": "Chiudi",
+    "confirm": "Conferma",
+    "cancel": "Annulla"
+  },
+  "toast": {
+    "sent": "Inviato a DocuSign"
+  }
+}

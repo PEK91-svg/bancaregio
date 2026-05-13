@@ -1,0 +1,132 @@
+{
+  "nav": {
+    "title": "Banco del Bajío — Credit Operations",
+    "operator": "Maria L."
+  },
+  "dashboard": {
+    "title": "Credit Cases",
+    "columns": {
+      "caseId": "Case ID",
+      "client": "Client",
+      "sector": "Sector",
+      "amount": "Requested Amount",
+      "stage": "Stage",
+      "agent": "Active Agent",
+      "updated": "Last Update",
+      "status": "Status"
+    },
+    "openCase": "Open case"
+  },
+  "stages": {
+    "document": "Document validation",
+    "analysis": "Financial analysis",
+    "proposal": "Proposal",
+    "communication": "Communication",
+    "legal": "Legal review",
+    "completed": "Ready for signature",
+    "blocked": "Blocked"
+  },
+  "status": {
+    "in_progress": "In progress",
+    "pending_review": "Pending review",
+    "blocked": "Blocked",
+    "completed": "Completed"
+  },
+  "agents": {
+    "document": "Document Agent",
+    "analysis": "Analysis Agent",
+    "proposal": "Proposal Agent",
+    "communication": "Communication Agent",
+    "legal": "Legal Agent"
+  },
+  "proposal": {
+    "title": "Proposal Agent",
+    "subtitle": "Ready to generate credit proposal based on financial analysis output.",
+    "generate": "Generate proposal",
+    "ready": "Proposal ready for review",
+    "amount": "Amount",
+    "tenor": "Tenor",
+    "rate": "Rate",
+    "monthlyPayment": "Monthly payment",
+    "months": "months",
+    "amortization": "Amortization schedule",
+    "showAll": "Show all {{n}} periods",
+    "reasoning": "Agent reasoning",
+    "sendReview": "Send to human review",
+    "editParams": "Edit parameters",
+    "regenerate": "Regenerate",
+    "period": "Period",
+    "date": "Date",
+    "principal": "Principal",
+    "interest": "Interest",
+    "balance": "Balance"
+  },
+  "gate1": {
+    "title": "Approve credit proposal",
+    "approve": "Approve",
+    "edit": "Edit",
+    "reject": "Reject",
+    "rejectReason": "Rejection reason",
+    "rejectPlaceholder": "Enter reason..."
+  },
+  "communication": {
+    "title": "Communication Agent",
+    "drafting": "Drafting client communication...",
+    "sent": "Email sent to client",
+    "clientView": "Client view (simulated)",
+    "demoLabel": "Demo simulation — represents the client experience",
+    "accept": "Accept proposal",
+    "reject": "Reject proposal",
+    "accepted": "Client accepted the proposal",
+    "rejected": "Client rejected the proposal",
+    "returnProposal": "Return to Proposal Agent for revised terms",
+    "rejectReason": "Reason",
+    "emailLanguage": "Email language"
+  },
+  "legal": {
+    "title": "Legal Agent",
+    "working": "Processing contract...",
+    "contractTab": "Contract draft",
+    "dictamenTab": "Legal opinion",
+    "risksTab": "Risks & flags",
+    "sendReview": "Send to legal review",
+    "regenerate": "Regenerate"
+  },
+  "gate2": {
+    "title": "Legal officer review",
+    "approve": "Approve",
+    "requestRevision": "Request revision",
+    "escalate": "Escalate to senior legal"
+  },
+  "final": {
+    "title": "Contract ready for signature",
+    "download": "Download contract",
+    "downloadDictamen": "Download legal opinion",
+    "sendSignature": "Send to signature platform"
+  },
+  "audit": {
+    "title": "Activity log",
+    "noEvents": "No events recorded"
+  },
+  "client": {
+    "title": "Client profile",
+    "taxId": "Tax ID (RFC)",
+    "sector": "Sector",
+    "requested": "Requested amount",
+    "riskRating": "Risk rating",
+    "dscr": "DSCR",
+    "exposure": "Recommended exposure",
+    "policy": "Policy"
+  },
+  "common": {
+    "replay": "Reset demo",
+    "cases": "Cases",
+    "loading": "Loading...",
+    "close": "Close",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "toast": {
+    "sent": "Sent to DocuSign"
+  }
+}
