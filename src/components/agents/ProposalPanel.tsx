@@ -171,10 +171,16 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 function StatCard({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="bg-[#0F2C5C]/5 border border-[#0F2C5C]/10 rounded-xl p-4">
-      <p className="text-xs text-gray-500 mb-1">{label}</p>
-      <p className="text-xl font-bold text-[#0F2C5C]">{value}</p>
-      {sub && <p className="text-xs text-gray-400 mt-0.5">{sub}</p>}
+    <div
+      className="rounded-xl p-4 border border-[#0F2C5C]/10"
+      style={{
+        background: 'linear-gradient(135deg, #EEF2F9 0%, #F7F9FC 100%)',
+        boxShadow: '0 1px 3px rgba(15,44,92,.06), inset 0 1px 0 rgba(255,255,255,.8)',
+      }}
+    >
+      <p className="text-[10px] text-[#8C96A8] uppercase tracking-wider font-medium mb-1.5">{label}</p>
+      <p className="text-xl font-bold text-[#0F2C5C] tabular leading-tight">{value}</p>
+      {sub && <p className="text-xs text-[#8C96A8] mt-1 font-medium">{sub}</p>}
     </div>
   )
 }

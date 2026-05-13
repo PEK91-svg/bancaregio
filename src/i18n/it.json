@@ -5,6 +5,7 @@
   },
   "dashboard": {
     "title": "Pratiche di Credito",
+    "activeCases": "pratiche attive",
     "columns": {
       "caseId": "ID Pratica",
       "client": "Cliente",

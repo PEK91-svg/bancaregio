@@ -5,6 +5,7 @@
   },
   "dashboard": {
     "title": "Credit Cases",
+    "activeCases": "active cases",
     "columns": {
       "caseId": "Case ID",
       "client": "Client",

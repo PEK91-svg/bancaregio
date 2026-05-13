@@ -76,15 +76,15 @@ export function CaseDetail() {
       </div>
 
       <div className="flex-1 flex overflow-hidden">
-        <div className="w-56 flex-shrink-0 border-r border-gray-200 bg-white px-3 overflow-y-auto">
+        <div className="w-52 flex-shrink-0 border-r border-[#E4E7EF] bg-white px-2 overflow-y-auto">
           <AgentStepper currentStage={caseData.stage} />
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-6 bg-[#F7F8FC]">
           <ActivePanel caseId={caseData.id} stage={caseData.stage} />
         </div>
 
-        <div className="w-72 flex-shrink-0 border-l border-gray-200 bg-white px-3 overflow-y-auto py-4">
+        <div className="w-72 flex-shrink-0 border-l border-[#E4E7EF] bg-[#F7F8FC] px-3 overflow-y-auto py-4">
           <ClientPanel caseData={caseData} />
         </div>
       </div>
