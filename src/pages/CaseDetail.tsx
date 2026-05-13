@@ -23,7 +23,7 @@ const STATUS_VARIANT: Record<Status, 'info' | 'warning' | 'success' | 'danger' |
 }
 
 function ActivePanel({ caseId, stage }: { caseId: string; stage: Stage }) {
-  const { proposalState, commState, legalState } = useCaseStore()
+  const { commState, legalState } = useCaseStore()
 
   if (stage === 'completed' || legalState === 'approved') return <FinalScreen />
 
