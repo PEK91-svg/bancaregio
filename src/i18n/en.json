@@ -99,13 +99,21 @@
     "title": "Legal officer review",
     "approve": "Approve",
     "requestRevision": "Request revision",
-    "escalate": "Escalate to senior legal"
+    "escalate": "Escalate to senior legal",
+    "flags": "Flagged items",
+    "escalatedTitle": "Case sent to senior legal review",
+    "escalatedBody": "Case BB-2026-00427 has been assigned to the senior legal team for review of the non-standard early repayment clause. You will be notified within 24 hours.",
+    "pendingReviewsTitle": "Pending reviews — Senior legal",
+    "pendingCase": "Case",
+    "pendingReason": "Non-standard early repayment clause"
   },
   "final": {
     "title": "Contract ready for signature",
+    "subtitle": "All stages completed",
     "download": "Download contract",
     "downloadDictamen": "Download legal opinion",
-    "sendSignature": "Send to signature platform"
+    "sendSignature": "Send to signature platform",
+    "mockLabel": "Simulated preview"
   },
   "audit": {
     "title": "Activity log",

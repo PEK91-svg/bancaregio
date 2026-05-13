@@ -150,7 +150,7 @@ export function ProposalPanel() {
               <Button size="lg" onClick={() => setActiveGate('proposal')} className="flex-1">
                 {t('proposal.sendReview')}
               </Button>
-              <Button variant="secondary" size="lg">{t('proposal.editParams')}</Button>
+              <Button variant="secondary" size="lg" onClick={() => setActiveGate('proposal')}>{t('proposal.editParams')}</Button>
               <Button variant="ghost" size="lg" onClick={triggerProposal}>{t('proposal.regenerate')}</Button>
             </div>
           </motion.div>

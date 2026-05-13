@@ -99,13 +99,21 @@
     "title": "Revisione ufficiale legale",
     "approve": "Approva",
     "requestRevision": "Richiedi revisione",
-    "escalate": "Escalation legale senior"
+    "escalate": "Escalation legale senior",
+    "flags": "Segnalazioni",
+    "escalatedTitle": "Pratica inviata a revisione legale senior",
+    "escalatedBody": "Il caso BB-2026-00427 è stato assegnato all'ufficio legale senior per la revisione della clausola di rimborso anticipato non standard. Riceverai una notifica entro 24 ore.",
+    "pendingReviewsTitle": "Revisioni pendenti — Ufficio legale senior",
+    "pendingCase": "Pratica",
+    "pendingReason": "Clausola rimborso anticipato non standard"
   },
   "final": {
     "title": "Contratto pronto per la firma",
+    "subtitle": "Tutte le fasi completate",
     "download": "Scarica contratto",
     "downloadDictamen": "Scarica parere legale",
-    "sendSignature": "Invia a piattaforma di firma"
+    "sendSignature": "Invia a piattaforma di firma",
+    "mockLabel": "Anteprima simulata"
   },
   "audit": {
     "title": "Registro attività",
