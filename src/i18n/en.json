@@ -67,7 +67,9 @@
     "edit": "Edit",
     "reject": "Reject",
     "rejectReason": "Rejection reason",
-    "rejectPlaceholder": "Enter reason..."
+    "rejectPlaceholder": "Enter reason...",
+    "editHint": "Modify the proposal parameters. The amortization schedule will be recalculated automatically.",
+    "saveAndProceed": "Save & proceed to communication"
   },
   "communication": {
     "title": "Communication Agent",
@@ -79,6 +81,7 @@
     "reject": "Reject proposal",
     "accepted": "Client accepted the proposal",
     "rejected": "Client rejected the proposal",
+    "rejectedHint": "The client has declined the terms. You can return to the Proposal Agent to generate revised terms.",
     "returnProposal": "Return to Proposal Agent for revised terms",
     "rejectReason": "Reason",
     "emailLanguage": "Email language"
@@ -117,6 +120,11 @@
     "dscr": "DSCR",
     "exposure": "Recommended exposure",
     "policy": "Policy"
+  },
+  "stepper": {
+    "done": "Completed",
+    "active": "In progress",
+    "waiting": "Waiting"
   },
   "common": {
     "replay": "Reset demo",

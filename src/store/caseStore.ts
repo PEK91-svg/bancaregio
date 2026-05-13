@@ -47,10 +47,13 @@ interface CaseStore {
   triggerProposal: () => void
   approveProposal: () => void
   rejectProposal: (reason: string) => void
+  editProposal: (amount: number, tenorMonths: number, rateLabel: string) => void
   sendCommunication: () => void
   clientAccept: () => void
   clientReject: (reason: string) => void
+  returnToProposal: () => void
   triggerLegal: () => void
+  regenerateLegal: () => void
   approveLegal: () => void
   resetDemo: () => void
   setEmailLanguage: (lang: 'es' | 'en' | 'it' | 'fr') => void
@@ -97,6 +100,53 @@ export const useCaseStore = create<CaseStore>((set, get) => ({
       proposal: { ...DEMO_PROPOSAL, status: 'approved' },
     })
     cases = addAudit(cases, DEMO_CASE_ID, 'Operator (Maria L.)', 'Approved proposal')
+    set({ cases, activeGate: 'none', commState: 'drafting' })
+    setTimeout(() => {
+      const email = emailTranslations[get().emailLanguage]
+      const comm = {
+        channel: 'email' as const,
+        language: get().emailLanguage,
+        subject: email.subject,
+        body: email.body,
+        sentAt: new Date().toISOString(),
+      }
+      let c = updateCase(get().cases, DEMO_CASE_ID, { communication: comm, stage: 'communication' })
+      c = addAudit(c, DEMO_CASE_ID, 'Communication Agent', 'Email sent to client in Spanish')
+      set({ commState: 'sent', cases: c })
+    }, 5500)
+  },
+
+  editProposal: (amount: number, tenorMonths: number, rateLabel: string) => {
+    const monthlyRate = 0.158 / 12
+    const payment = (amount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -tenorMonths))
+    const amortization: Proposal['amortization'] = []
+    let balance = amount
+    for (let i = 1; i <= tenorMonths; i++) {
+      const interest = balance * monthlyRate
+      const principal = payment - interest
+      balance -= principal
+      const d = new Date('2026-06-01')
+      d.setMonth(d.getMonth() + i - 1)
+      amortization.push({
+        period: i,
+        date: d.toISOString().split('T')[0],
+        principal: Math.round(principal),
+        interest: Math.round(interest),
+        balance: Math.max(0, Math.round(balance)),
+      })
+    }
+    const proposal: Proposal = {
+      amount,
+      tenorMonths,
+      rateLabel,
+      effectiveRate: 0.158,
+      monthlyPayment: Math.round(payment),
+      amortization,
+      reasoning: DEMO_PROPOSAL.reasoning,
+      status: 'approved',
+    }
+    let cases = updateCase(get().cases, DEMO_CASE_ID, { proposal })
+    cases = addAudit(cases, DEMO_CASE_ID, 'Operator (Maria L.)', `Edited and approved proposal: ${(amount / 1_000_000).toFixed(1)}M MXN, ${tenorMonths} months, ${rateLabel}`)
     set({ cases, activeGate: 'none', commState: 'drafting' })
     setTimeout(() => {
       const email = emailTranslations[get().emailLanguage]
@@ -170,8 +220,34 @@ export const useCaseStore = create<CaseStore>((set, get) => ({
     set({ commState: 'rejected', cases })
   },
 
+  returnToProposal: () => {
+    let cases = updateCase(get().cases, DEMO_CASE_ID, { stage: 'proposal', status: 'in_progress', communication: undefined })
+    cases = addAudit(cases, DEMO_CASE_ID, 'System', 'Returned to Proposal Agent — revising terms based on client feedback')
+    set({ commState: 'idle', proposalState: 'idle', cases })
+  },
+
   triggerLegal: () => {
     set({ legalState: 'working' })
+  },
+
+  regenerateLegal: () => {
+    let cases = addAudit(get().cases, DEMO_CASE_ID, 'Operator (Maria L.)', 'Requested legal document regeneration')
+    set({ legalState: 'working', cases })
+    setTimeout(() => {
+      const legal = {
+        contractDraft: generateContractDraft(),
+        dictamen: generateDictamen(),
+        flags: [
+          { severity: 'medium' as const, title: 'Power of attorney expiry', description: "Apoderado's power of attorney expires in 8 months. Recommend renewal clause." },
+          { severity: 'low' as const, title: 'Standard guarantee clause', description: 'Standard guarantee clause applied; no deviation from policy.' },
+          { severity: 'high' as const, title: 'Non-standard early repayment clause', description: 'Client requested early repayment clause deviating from standard SME-2025 terms. Requires senior legal review.' },
+        ],
+        status: 'draft' as const,
+      }
+      let lc = updateCase(get().cases, DEMO_CASE_ID, { legal })
+      lc = addAudit(lc, DEMO_CASE_ID, 'Legal Agent', 'Contract draft regenerated')
+      set({ legalState: 'output', cases: lc })
+    }, 6000)
   },
 
   approveLegal: () => {

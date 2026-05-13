@@ -12,7 +12,7 @@ const LANG_FLAGS: Record<string, string> = { es: '🇪🇸 ES', en: '🇬🇧 EN
 
 export function CommunicationPanel() {
   const { t } = useTranslation()
-  const { commState, clientAccept, clientReject, emailLanguage, setEmailLanguage, getCaseById } = useCaseStore()
+  const { commState, clientAccept, clientReject, returnToProposal, emailLanguage, setEmailLanguage, getCaseById } = useCaseStore()
   const caseData = getCaseById(DEMO_CASE_ID)
 
   const steps = [
@@ -106,11 +106,14 @@ export function CommunicationPanel() {
       )}
 
       {commState === 'rejected' && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
           <div className="bg-red-50 border border-red-200 rounded-xl px-5 py-4 text-red-800 text-sm font-medium">
             ❌ {t('communication.rejected')}
           </div>
-          <Button variant="secondary" size="sm">{t('communication.returnProposal')}</Button>
+          <p className="text-sm text-gray-500">{t('communication.rejectedHint')}</p>
+          <Button onClick={returnToProposal} variant="secondary" size="sm" className="gap-2">
+            ↩ {t('communication.returnProposal')}
+          </Button>
         </motion.div>
       )}
     </div>

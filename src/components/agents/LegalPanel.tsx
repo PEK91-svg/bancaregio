@@ -17,7 +17,7 @@ const SEVERITY_STYLES: Record<LegalFlag['severity'], { color: string; icon: Reac
 
 export function LegalPanel() {
   const { t } = useTranslation()
-  const { legalState, setActiveGate, getCaseById } = useCaseStore()
+  const { legalState, setActiveGate, regenerateLegal, getCaseById } = useCaseStore()
   const caseData = getCaseById(DEMO_CASE_ID)
   const legal = caseData?.legal
   const [activeTab, setActiveTab] = useState<'contract' | 'dictamen' | 'risks'>('contract')
@@ -118,7 +118,7 @@ export function LegalPanel() {
               <Button size="lg" onClick={() => setActiveGate('legal')} className="flex-1">
                 {t('legal.sendReview')}
               </Button>
-              <Button variant="secondary" size="lg">{t('legal.regenerate')}</Button>
+              <Button variant="secondary" size="lg" onClick={regenerateLegal}>{t('legal.regenerate')}</Button>
             </div>
           )}
 

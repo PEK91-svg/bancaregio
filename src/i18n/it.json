@@ -67,7 +67,9 @@
     "edit": "Modifica",
     "reject": "Rifiuta",
     "rejectReason": "Motivo del rifiuto",
-    "rejectPlaceholder": "Indica il motivo..."
+    "rejectPlaceholder": "Indica il motivo...",
+    "editHint": "Modifica i parametri della proposta. Il piano di ammortamento verrà ricalcolato automaticamente.",
+    "saveAndProceed": "Salva e procedi alla comunicazione"
   },
   "communication": {
     "title": "Agente Comunicazione",
@@ -79,6 +81,7 @@
     "reject": "Rifiuta proposta",
     "accepted": "Il cliente ha accettato la proposta",
     "rejected": "Il cliente ha rifiutato la proposta",
+    "rejectedHint": "Il cliente ha rifiutato i termini. Puoi tornare all'Agente Proposta per generare termini rivisti.",
     "returnProposal": "Torna all'Agente Proposta per termini rivisti",
     "rejectReason": "Motivo",
     "emailLanguage": "Lingua email"
@@ -117,6 +120,11 @@
     "dscr": "DSCR",
     "exposure": "Esposizione raccomandata",
     "policy": "Policy"
+  },
+  "stepper": {
+    "done": "Completato",
+    "active": "In corso",
+    "waiting": "In attesa"
   },
   "common": {
     "replay": "Ripristina demo",

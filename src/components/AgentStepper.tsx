@@ -54,7 +54,7 @@ export function AgentStepper({ currentStage }: AgentStepperProps) {
                   {t(`agents.${agent.id}`)}
                 </p>
                 <p className="text-[10px] text-gray-400 leading-tight mt-0.5">
-                  {done ? '✓ Completato' : active ? 'In corso' : 'In attesa'}
+                  {done ? `✓ ${t('stepper.done')}` : active ? t('stepper.active') : t('stepper.waiting')}
                 </p>
               </div>
             </div>

@@ -151,7 +151,7 @@ export function ProposalPanel() {
                 {t('proposal.sendReview')}
               </Button>
               <Button variant="secondary" size="lg">{t('proposal.editParams')}</Button>
-              <Button variant="ghost" size="lg">{t('proposal.regenerate')}</Button>
+              <Button variant="ghost" size="lg" onClick={triggerProposal}>{t('proposal.regenerate')}</Button>
             </div>
           </motion.div>
         </AnimatePresence>
