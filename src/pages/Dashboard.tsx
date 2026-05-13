@@ -6,7 +6,7 @@ import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
 import { formatMXN, formatDate } from '../lib/utils'
 import { Sparkles, ArrowRight, FolderOpen, Clock, AlertTriangle, CheckCircle2 } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion, Variants } from 'framer-motion'
 import type { Stage, Status } from '../types'
 
 const STAGE_VARIANT: Record<Stage, 'info' | 'warning' | 'success' | 'danger' | 'muted' | 'default'> = {
@@ -26,7 +26,7 @@ const STATUS_VARIANT: Record<Status, 'info' | 'warning' | 'success' | 'danger' |
   completed:      'success',
 }
 
-const containerVars = {
+const containerVars: Variants = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
@@ -34,7 +34,7 @@ const containerVars = {
   }
 }
 
-const itemVars = {
+const itemVars: Variants = {
   hidden: { opacity: 0, y: 20 },
   show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
 }
